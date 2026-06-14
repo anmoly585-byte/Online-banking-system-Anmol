@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Branch</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .fade-in {
+            animation: fadeIn .4s ease forwards;
+        }
+
+        .popup {
+            animation: popup .35s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes popup {
+            from {
+                opacity: 0;
+                transform: scale(.8) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .success-check {
+            animation: success .6s ease;
+        }
+
+        @keyframes success {
+            0% {
+                transform: scale(0);
+            }
+            70% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 min-h-screen flex items-center justify-center">
+
+    <!-- Card -->
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 w-[420px] shadow-2xl">
+        <h1 class="text-3xl font-bold text-white">
+            Delete Branch
+        </h1>
+
+        <p class="text-slate-400 mt-3">
+            Branch:
+            <span class="text-red-400 font-semibold">
+                feature/auth-system
+            </span>
+        </p>
+
+        <p class="text-slate-500 mt-2">
+            This action cannot be undone.
+        </p>
+
+        <button
+            onclick="openModal()"
+            class="mt-8 w-full bg-red-600 hover:bg-red-700 transition-all duration-300 text-white py-3 rounded-xl font-semibold">
+            Delete Branch
+        </button>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal"
+         class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm items-center justify-center">
+
+        <div class="popup bg-slate-900 border border-slate-800 rounded-2xl p-6 w-[380px]">
+
+            <div id="confirmContent">
+                <div class="flex justify-center">
+                    <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center">
+                        <span class="text-3xl">⚠️</span>
+                    </div>
+                </div>
+
+                <h2 class="text-white text-xl font-bold text-center mt-4">
+                    Delete Branch?
+                </h2>
+
+                <p class="text-slate-400 text-center mt-2">
+                    Are you sure you want to delete
+                    <span class="text-red-400">
+                        feature/auth-system
+                    </span>?
+                </p>
+
+                <div class="flex gap-3 mt-6">
+                    <button
+                        onclick="closeModal()"
+                        class="flex-1 py-3 rounded-xl bg-slate-800 text-white hover:bg-slate-700">
+                        Cancel
+                    </button>
+
+                    <button
+                        onclick="deleteBranch()"
+                        class="flex-1 py-3 rounded-xl bg-red-600 text-white hover:bg-red-700">
+                        Delete
+                    </button>
+                </div>
+            </div>
+
+            <!-- Success State -->
+            <div id="successContent" class="hidden text-center py-4">
+                <div class="success-check text-6xl">
+                    ✅
+                </div>
+
+                <h3 class="text-white text-2xl font-bold mt-4">
+                    Branch Deleted
+                </h3>
+
+                <p class="text-slate-400 mt-2">
+                    feature/auth-system was deleted successfully.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("modal");
+        const confirmContent = document.getElementById("confirmContent");
+        const successContent = document.getElementById("successContent");
+
+        function openModal() {
+            modal.classList.remove("hidden");
+            modal.classList.add("flex", "fade-in");
+        }
+
+        function closeModal() {
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function deleteBranch() {
+            confirmContent.classList.add("hidden");
+            successContent.classList.remove("hidden");
+
+            setTimeout(() => {
+                closeModal();
+
+                successContent.classList.add("hidden");
+                confirmContent.classList.remove("hidden");
+            }, 2500);
+        }
+    </script>
+
+</body>
+</html>

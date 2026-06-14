@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bank Management System</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+/* Dropdown on hover */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Fade animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: fadeUp 1s ease-out;
+}
+
+/* Floating animation */
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.float {
+    animation: float 3s ease-in-out infinite;
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-r from-blue-900 via-blue-700 to-cyan-500 min-h-screen">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="fixed top-0 left-0 w-full bg-white shadow-lg z-50">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex justify-between items-center h-16">
+
+            <!-- Logo -->
+            <h1 class="text-2xl font-bold text-blue-800">
+                🏦 Online banking System project
+            </h1>
+
+            <!-- MENU -->
+            <ul class="flex space-x-8 font-semibold text-gray-700">
+
+                <!-- HOME -->
+                <li class="relative dropdown">
+                    <a href="#" class="hover:text-blue-600">Home ▼</a>
+                </li>
+
+                <!-- BRANCH -->
+                <li class="relative dropdown cursor-pointer">
+                    <span class="hover:text-blue-600">Branch ▼</span>
+                    <ul class="dropdown-menu hidden absolute bg-white shadow-xl mt-2 w-56 rounded-md">
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Add New Branch</a></li>
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Delete Branch</a></li>
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Update Branch Details</a></li>
+                    </ul>
+                </li>
+
+                <!-- CUSTOMER -->
+                <li class="relative dropdown cursor-pointer">
+                    <span class="hover:text-blue-600">Customer ▼</span>
+                    <ul class="dropdown-menu hidden absolute bg-white shadow-xl mt-2 w-56 rounded-md">
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Add Customer</a></li>
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Delete Customer</a></li>
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Update Customer Data</a></li>
+                    </ul>
+                </li>
+
+                <!-- TRANSACTION -->
+                <li class="relative dropdown cursor-pointer">
+                    <span class="hover:text-blue-600">Transaction ▼</span>
+                    <ul class="dropdown-menu hidden absolute bg-white shadow-xl mt-2 w-56 rounded-md">
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Deposit</a></li>
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Withdraw</a></li>
+                    </ul>
+                </li>
+
+                <!-- EMPLOYEE -->
+                <li class="relative dropdown cursor-pointer">
+                    <span class="hover:text-blue-600">Employee ▼</span>
+                    <ul class="dropdown-menu hidden absolute bg-white shadow-xl mt-2 w-56 rounded-md">
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Add New Emp.</a></li>
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Delete Emp.</a></li>
+                        <li><a href="#" class="block px-4 py-3 hover:bg-blue-100">Update Emp. Data</a></li>
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= HERO SECTION ================= -->
+<section class="pt-24 flex flex-col items-center justify-center text-center text-white px-6 min-h-screen">
+
+    <div class="float fade-up">
+        <h1 class="text-5xl md:text-6xl font-extrabold mb-6">
+            Welcome to Bank Management System
+        </h1>
+    </div>
+
+    <p class="text-lg md:text-xl max-w-3xl mb-8 fade-up">
+        Manage Branches, Customers, Transactions, and Employees efficiently
+        with a modern banking system.
+    </p>
+
+    <div class="space-x-4 fade-up">
+        <button class="bg-white text-blue-700 px-8 py-3 rounded-full font-bold hover:scale-110 transition">
+            Get Started
+        </button>
+
+        <button class="border-2 border-white px-8 py-3 rounded-full font-bold hover:bg-white hover:text-blue-700 transition">
+            Learn More
+        </button>
+    </div>
+
+    <!-- CARDS -->
+    <div class="grid md:grid-cols-4 gap-6 mt-16 w-full max-w-6xl fade-up">
+
+        <div class="bg-white text-black p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <h3 class="text-blue-700 font-bold text-xl">🏢 Branch</h3>
+            <p class="mt-2">Manage branch operations</p>
+        </div>
+
+        <div class="bg-white text-black p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <h3 class="text-blue-700 font-bold text-xl">👤 Customer</h3>
+            <p class="mt-2">Manage customer accounts</p>
+        </div>
+
+        <div class="bg-white text-black p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <h3 class="text-blue-700 font-bold text-xl">💰 Transaction</h3>
+            <p class="mt-2">Deposit & Withdraw funds</p>
+        </div>
+
+        <div class="bg-white text-black p-6 rounded-xl shadow-lg hover:scale-105 transition">
+            <h3 class="text-blue-700 font-bold text-xl">👨‍💼 Employee</h3>
+            <p class="mt-2">Manage employee records</p>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System - Login</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            overflow:hidden;
+            background:linear-gradient(
+                -45deg,
+                #0f172a,
+                #1e3a8a,
+                #2563eb,
+                #0ea5e9
+            );
+            background-size:400% 400%;
+            animation:bgMove 12s ease infinite;
+            transition:all .5s ease;
+        }
+
+        /* Background Hover Animation */
+        body:hover{
+            background-size:600% 600%;
+            filter:brightness(1.1);
+        }
+
+        @keyframes bgMove{
+            0%{
+                background-position:0% 50%;
+            }
+            50%{
+                background-position:100% 50%;
+            }
+            100%{
+                background-position:0% 50%;
+            }
+        }
+
+        /* Floating Circles */
+        .circle{
+            position:absolute;
+            border-radius:50%;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(10px);
+            animation:float 8s infinite ease-in-out;
+        }
+
+        .circle1{
+            width:250px;
+            height:250px;
+            top:10%;
+            left:10%;
+        }
+
+        .circle2{
+            width:180px;
+            height:180px;
+            bottom:10%;
+            right:10%;
+            animation-delay:2s;
+        }
+
+        @keyframes float{
+            0%,100%{
+                transform:translateY(0px);
+            }
+            50%{
+                transform:translateY(-30px);
+            }
+        }
+
+        /* Login Card */
+        .login-card{
+            width:420px;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter:blur(20px);
+            border:1px solid rgba(255,255,255,0.2);
+            border-radius:25px;
+            padding:40px;
+            box-shadow:0 10px 40px rgba(0,0,0,0.3);
+            transition:all .4s ease;
+            position:relative;
+            z-index:10;
+        }
+
+        .login-card:hover{
+            transform:translateY(-10px) scale(1.03);
+            box-shadow:0 20px 60px rgba(0,0,0,0.45);
+            border-color:#60a5fa;
+        }
+
+        .bank-icon{
+            width:90px;
+            height:90px;
+            margin:auto;
+            background:linear-gradient(
+                135deg,
+                #60a5fa,
+                #2563eb
+            );
+            border-radius:50%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            font-size:38px;
+            margin-bottom:20px;
+            transition:.4s;
+        }
+
+        .login-card:hover .bank-icon{
+            transform:rotate(360deg);
+        }
+
+        .form-control{
+            height:50px;
+            border-radius:12px;
+            border:none;
+            transition:.3s;
+        }
+
+        .form-control:focus{
+            transform:scale(1.03);
+            box-shadow:0 0 15px #60a5fa;
+        }
+
+        .login-btn{
+            background:linear-gradient(
+                135deg,
+                #2563eb,
+                #0ea5e9
+            );
+            border:none;
+            height:50px;
+            border-radius:12px;
+            color:white;
+            font-weight:600;
+            transition:.4s;
+        }
+
+        .login-btn:hover{
+            transform:translateY(-3px);
+            box-shadow:0 10px 25px rgba(37,99,235,.5);
+        }
+
+        .title{
+            color:white;
+            font-weight:700;
+        }
+
+        .subtitle{
+            color:#dbeafe;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Elements -->
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+        <div class="text-center">
+
+            <div class="bank-icon">
+                🏦
+            </div>
+
+            <h2 class="title mb-2">
+                Online banking System project
+            </h2>
+
+            <p class="subtitle mb-4">
+                Secure Banking Login
+            </p>
+
+        </div>
+
+        <form>
+
+            <div class="mb-3">
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Username"
+                    required
+                >
+            </div>
+
+            <div class="mb-3">
+                <input
+                    type="password"
+                    class="form-control"
+                    placeholder="Password"
+                    required
+                >
+            </div>
+
+            <div class="d-flex justify-content-between mb-4 text-white">
+                <div>
+                    <input type="checkbox">
+                    Remember Me
+                </div>
+
+                <a href="#" class="text-info text-decoration-none">
+                    Forgot Password?
+                </a>
+            </div>
+
+            <button
+                type="submit"
+                class="btn login-btn w-100">
+                Login
+            </button>
+
+        </form>
+
+        <div class="text-center mt-4 text-white">
+            New Customer?
+            <a href="#" class="text-info text-decoration-none">
+                Create Account
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

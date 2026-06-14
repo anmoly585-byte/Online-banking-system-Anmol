@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delete Customer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @keyframes fadeInScale {
+      from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes pulseWarning {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .animate-card {
+      animation: fadeInScale 0.6s ease-out forwards;
+    }
+
+    .animate-warning {
+      animation: pulseWarning 2s infinite;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-red-50 via-white to-orange-50 flex items-center justify-center p-6">
+
+  <div class="w-full max-w-lg animate-card">
+
+    <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+
+      <!-- Header -->
+      <div class="bg-gradient-to-r from-red-600 to-orange-500 p-8 text-center">
+
+        <div class="w-20 h-20 bg-white rounded-full mx-auto flex items-center justify-center animate-warning">
+          <svg xmlns="http://www.w3.org/2000/svg"
+               class="w-10 h-10 text-red-600"
+               fill="none"
+               viewBox="0 0 24 24"
+               stroke="currentColor">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 9v4m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+          </svg>
+        </div>
+
+        <h1 class="text-3xl font-bold text-white mt-4">
+          Delete Customer
+        </h1>
+
+        <p class="text-red-100 mt-2">
+          This action cannot be undone.
+        </p>
+
+      </div>
+
+      <!-- Content -->
+      <div class="p-8">
+
+        <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 mb-6">
+
+          <h2 class="font-semibold text-gray-800 text-lg">
+            Customer Details
+          </h2>
+
+          <div class="mt-4 space-y-2">
+            <p>
+              <span class="font-medium text-gray-600">Name:</span>
+              John Doe
+            </p>
+
+            <p>
+              <span class="font-medium text-gray-600">Email:</span>
+              john@example.com
+            </p>
+
+            <p>
+              <span class="font-medium text-gray-600">Phone:</span>
+              +1 234 567 890
+            </p>
+          </div>
+
+        </div>
+
+        <p class="text-center text-gray-600 mb-8">
+          Are you sure you want to permanently remove this customer from the system?
+        </p>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-4">
+
+          <button
+            class="flex-1 py-3 rounded-xl border border-gray-300 text-gray-700 font-medium hover:bg-gray-100 transition">
+            Cancel
+          </button>
+
+          <button
+            class="flex-1 py-3 rounded-xl bg-red-600 text-white font-semibold shadow-lg hover:bg-red-700 hover:scale-105 transition-all duration-300">
+            Delete Customer
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
